@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="مزرعة الهمسات">
+  <defs>
+    <linearGradient id="S" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d5b60"/><stop offset=".38" stop-color="#143a35"/><stop offset=".72" stop-color="#0e2822"/><stop offset="1" stop-color="#081a18"/>
+    </linearGradient>
+    <radialGradient id="M" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fffaf0"/><stop offset=".72" stop-color="#f7e9c4"/><stop offset="1" stop-color="#e0c184"/>
+    </radialGradient>
+    <radialGradient id="H" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffd98a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="R" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#255f78"/><stop offset=".25" stop-color="#5fb6c8"/><stop offset=".5" stop-color="#2f7791"/><stop offset=".78" stop-color="#66c2d1"/><stop offset="1" stop-color="#2a6b84"/>
+    </linearGradient>
+    <linearGradient id="G" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#357a52"/><stop offset="1" stop-color="#0d2119"/>
+    </linearGradient>
+    <radialGradient id="L" cx=".36" cy=".3" r=".82">
+      <stop offset="0" stop-color="#7ed383"/><stop offset=".55" stop-color="#3f9c5c"/><stop offset="1" stop-color="#1c6240"/>
+    </radialGradient>
+    <linearGradient id="T" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#59402a"/><stop offset=".45" stop-color="#8b6442"/><stop offset="1" stop-color="#4a3320"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7d98f"/><stop offset="1" stop-color="#c8912e"/>
+    </linearGradient>
+    <radialGradient id="V" cx=".5" cy=".46" r=".78">
+      <stop offset=".5" stop-color="#03100f" stop-opacity="0"/><stop offset="1" stop-color="#03100f" stop-opacity=".78"/>
+    </radialGradient>
+    <filter id="b1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="b2" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#S)"/>
+  <circle cx="196" cy="132" r="230" fill="url(#H)"/>
+  <circle cx="196" cy="132" r="62" fill="url(#M)"/>
+
+  <!-- stars -->
+  <g fill="#dff0ff">
+    <circle cx="420" cy="70" r="2.4" opacity=".8"/><circle cx="560" cy="118" r="1.8" opacity=".6"/><circle cx="700" cy="62" r="2.2" opacity=".7"/>
+    <circle cx="880" cy="104" r="1.6" opacity=".55"/><circle cx="1020" cy="58" r="2.4" opacity=".8"/><circle cx="1160" cy="120" r="1.8" opacity=".6"/>
+    <circle cx="330" cy="188" r="1.6" opacity=".5"/><circle cx="1240" cy="72" r="2" opacity=".7"/><circle cx="640" cy="150" r="1.5" opacity=".45"/>
+  </g>
+
+  <!-- whispers -->
+  <g fill="none" stroke="#e9f5ff" stroke-linecap="round" opacity=".62" filter="url(#b1)">
+    <path d="M300 150c120-56 240 44 380-14s230 34 340-24" stroke-width="9"/>
+    <path d="M380 214c104-46 200 36 316-10s196 28 288-20" stroke-width="6" opacity=".7"/>
+    <path d="M330 262c90-32 168 26 262-8" stroke-width="4" opacity=".5"/>
+  </g>
+
+  <!-- distant pines -->
+  <g fill="#123a30">
+    <path d="M0 380l52-96 52 96z"/><path d="M96 384l46-84 46 84z"/><path d="M206 378l58-104 58 104z"/>
+    <path d="M330 386l44-80 44 80z"/><path d="M432 376l54-96 54 96z"/><path d="M560 384l46-84 46 84z"/>
+    <path d="M666 378l58-100 58 100z"/><path d="M796 386l44-78 44 78z"/><path d="M898 376l56-98 56 98z"/>
+    <path d="M1028 384l48-86 48 86z"/><path d="M1136 378l56-100 56 100z"/><path d="M1244 386l40-74 40 74z"/>
+  </g>
+  <path d="M0 384c120-22 210 14 330-4s210-24 330-6 250 16 380-8 240 4 240 4v60H0z" fill="#17453a"/>
+
+  <!-- river -->
+  <path d="M-20 470c160 26 260-18 420 4s280 26 430 2 260-8 470 14v46c-210-22-320-24-470-2s-270 22-430-2-260 4-420-18z" fill="url(#R)" opacity=".96"/>
+  <g fill="none" stroke="#e2f7fb" stroke-width="3.5" opacity=".45">
+    <path d="M60 486c120 14 200-8 320 6"/><path d="M520 500c120 12 200-10 320 4"/><path d="M960 490c100 12 170-6 260 6"/>
+  </g>
+
+  <!-- meadow -->
+  <path d="M0 520c160 26 300-10 470 8s330 20 500-4 310 6 310 6v190H0z" fill="url(#G)"/>
+
+  <!-- field plots (isometric-ish) -->
+  <g opacity=".95">
+    <path d="M120 604l120-40 120 40-120 40z" fill="#3b2a1c"/>
+    <path d="M120 604l120-40 120 40-120 40z" fill="none" stroke="#5a4128" stroke-width="3"/>
+    <path d="M240 564l120 40v40l-120-40z" fill="#2a1d13"/>
+    <g stroke="#4f8a5c" stroke-width="4" stroke-linecap="round">
+      <path d="M176 604v-26"/><path d="M212 594v-28"/><path d="M248 604v-26"/><path d="M284 594v-24"/>
+    </g>
+    <g fill="#6fc079"><circle cx="176" cy="574" r="8"/><circle cx="212" cy="562" r="9"/><circle cx="248" cy="574" r="8"/><circle cx="284" cy="566" r="7"/></g>
+  </g>
+
+  <!-- hut -->
+  <g>
+    <path d="M760 470l112 62H648z" fill="#c1763a"/>
+    <path d="M760 470l112 62h-36z" fill="#8d4a22" opacity=".5"/>
+    <rect x="672" y="530" width="176" height="112" rx="8" fill="#a89378"/>
+    <g stroke="#8a7860" stroke-width="3" opacity=".6"><path d="M672 556h176M672 582h176M672 608h176"/></g>
+    <rect x="738" y="568" width="46" height="74" rx="6" fill="#ffe6ad"/>
+    <rect x="738" y="568" width="46" height="74" rx="6" fill="none" stroke="#7c4a20" stroke-width="4"/>
+    <circle cx="820" cy="558" r="12" fill="#f8e5b6" opacity=".9"/>
+  </g>
+
+  <!-- big tree -->
+  <g>
+    <path d="M1046 300h40l10 300h-58z" fill="url(#T)"/>
+    <path d="M1066 420c-40 8-66 34-84 62" fill="none" stroke="#6b4a30" stroke-width="15" stroke-linecap="round"/>
+    <path d="M1070 400c38 6 66 32 84 60" fill="none" stroke="#6b4a30" stroke-width="15" stroke-linecap="round"/>
+    <circle cx="980" cy="352" r="84" fill="url(#L)"/><circle cx="1152" cy="354" r="86" fill="url(#L)"/>
+    <circle cx="1066" cy="404" r="94" fill="url(#L)"/><circle cx="1014" cy="276" r="68" fill="url(#L)"/>
+    <circle cx="1122" cy="278" r="64" fill="url(#L)"/><circle cx="1066" cy="316" r="118" fill="url(#L)"/>
+    <ellipse cx="1020" cy="262" rx="38" ry="26" fill="#c3eeb2" opacity=".26"/>
+  </g>
+
+  <!-- wheat cluster -->
+  <g stroke-linecap="round">
+    <g transform="translate(430 690)rotate(-8)"><path d="M0 0v-92" stroke="#4a9a5e" stroke-width="8"/><ellipse cx="0" cy="-110" rx="12" ry="26" fill="url(#g2)"/><path d="M0-138v-14" stroke="#f7d98f" stroke-width="4"/></g>
+    <g transform="translate(476 706)rotate(-2)"><path d="M0 0v-104" stroke="#4a9a5e" stroke-width="8.5"/><ellipse cx="0" cy="-124" rx="13" ry="29" fill="url(#g2)"/><path d="M0-155v-15" stroke="#f7d98f" stroke-width="4"/></g>
+    <g transform="translate(524 694)rotate(7)"><path d="M0 0v-96" stroke="#4a9a5e" stroke-width="8"/><ellipse cx="0" cy="-115" rx="12" ry="27" fill="url(#g2)"/><path d="M0-144v-13" stroke="#f7d98f" stroke-width="4"/></g>
+    <g transform="translate(386 712)rotate(-14)"><path d="M0 0v-80" stroke="#4a9a5e" stroke-width="7"/><ellipse cx="0" cy="-97" rx="10" ry="23" fill="url(#g2)"/></g>
+    <g transform="translate(568 712)rotate(13)"><path d="M0 0v-84" stroke="#4a9a5e" stroke-width="7"/><ellipse cx="0" cy="-101" rx="10" ry="24" fill="url(#g2)"/></g>
+  </g>
+
+  <!-- farmer silhouette with watering can -->
+  <g>
+    <ellipse cx="640" cy="668" rx="34" ry="9" fill="#04120f" opacity=".45"/>
+    <path d="M628 604h24l10 58h-44z" fill="#2f5f7a"/>
+    <path d="M622 618c-14 10-18 26-14 40" fill="none" stroke="#2f5f7a" stroke-width="12" stroke-linecap="round"/>
+    <path d="M658 618c16 6 26 18 30 30" fill="none" stroke="#2f5f7a" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="640" cy="586" r="19" fill="#e8c39a"/>
+    <path d="M612 580c8-16 48-16 56 0-10-6-46-6-56 0z" fill="#c9922f"/>
+    <ellipse cx="640" cy="574" rx="20" ry="12" fill="#d8a441"/>
+    <path d="M688 648h26l10 14h-36z" fill="#8f9aa0"/>
+    <path d="M700 648c10-8 16-14 18-22" fill="none" stroke="#8f9aa0" stroke-width="5" stroke-linecap="round"/>
+    <g stroke="#bfe9f5" stroke-width="3" stroke-linecap="round" opacity=".8">
+      <path d="M716 664l10 18"/><path d="M724 660l12 20"/><path d="M732 656l12 20"/>
+    </g>
+  </g>
+
+  <!-- fireflies -->
+  <g fill="#fff4b8">
+    <circle cx="300" cy="420" r="5"/><circle cx="300" cy="420" r="14" opacity=".2"/>
+    <circle cx="560" cy="330" r="4.5"/><circle cx="560" cy="330" r="12" opacity=".18"/>
+    <circle cx="880" cy="392" r="5"/><circle cx="880" cy="392" r="14" opacity=".2"/>
+    <circle cx="1210" cy="470" r="4"/><circle cx="700" cy="300" r="4" opacity=".85"/>
+    <circle cx="120" cy="330" r="4.5" opacity=".9"/><circle cx="470" cy="260" r="3.5" opacity=".8"/>
+    <circle cx="960" cy="560" r="4" opacity=".85"/><circle cx="240" cy="520" r="3.5" opacity=".7"/>
+  </g>
+
+  <!-- title -->
+  <g text-anchor="middle" font-family="'Segoe UI','Noto Sans Arabic',Tahoma,sans-serif" direction="rtl">
+    <text x="640" y="176" font-size="86" font-weight="700" fill="#0a1a17" opacity=".55">مزرعة الهمسات</text>
+    <text x="640" y="170" font-size="86" font-weight="700" fill="#f7e6bf">مزرعة الهمسات</text>
+    <text x="640" y="222" font-size="30" fill="#a9d8c4" opacity=".92">غابةٌ تُخفي أسرارها خلف كل أرضٍ تُفتح</text>
+  </g>
+
+  <rect width="1280" height="720" fill="url(#V)"/>
+</svg>

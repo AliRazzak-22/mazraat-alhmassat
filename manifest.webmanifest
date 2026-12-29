@@ -1,0 +1,31 @@
+{
+  "name": "مزرعة الهمسات — Whisper Woods",
+  "short_name": "مزرعة الهمسات",
+  "description": "لعبة إدارة مزرعة وغابة ساحرة: حرث، زرع، آلات، ألغاز وقرارات تفتح الأرض. تعمل بلا إنترنت بعد التثبيت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "mazraat-alhmassat",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone", "window-controls-overlay"],
+  "orientation": "landscape",
+  "background_color": "#0f1c17",
+  "theme_color": "#14251d",
+  "categories": ["games", "entertainment"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "icons/splash.svg", "sizes": "1280x720", "type": "image/svg+xml", "form_factor": "wide", "label": "غابة الهمسات" }
+  ],
+  "shortcuts": [
+    { "name": "افتح الحقل", "short_name": "الحقل", "url": "./index.html?to=home", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "المتجر", "short_name": "متجر", "url": "./index.html?to=shop", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

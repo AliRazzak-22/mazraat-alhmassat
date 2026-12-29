@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no,maximum-scale=1">
+<meta name="theme-color" content="#14251d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مزرعة الهمسات">
+<meta name="description" content="مزرعة الهمسات — لعبة إدارة مزرعة وغابة ساحرة، ألغاز وقرارات، من المتصفح على هاتفك.">
+<title>مزرعة الهمسات</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="vig"></div>
+
+<!-- ══════════════════ loading ══════════════════ -->
+<div id="loading" class="cover">
+  <div class="cover-inner">
+    <div class="title-ar">مزرعة الهمسات</div>
+    <div class="title-en">Whisper Woods</div>
+    <div class="bar"><i id="load-fill"></i></div>
+    <div id="load-msg" class="load-msg">…</div>
+  </div>
+</div>
+
+<!-- ══════════════════ install prompt (first visit) ══════════════════ -->
+<div id="install" class="cover hidden">
+  <div class="cover-card">
+    <button id="install-later" class="x-btn" title="تخطٍّ">✕</button>
+    <div class="ins-mark">🌿</div>
+    <h2>ثبّت «مزرعة الهمسات» على شاشتلك</h2>
+    <p class="ins-sub">اللعبة تعمل بلا إنترنت بعد التثبيت، وتفتح بالشكل الأفقي وتشتغل باللمس أو الكيبورد أو الذراع.</p>
+    <div class="tabs" id="ins-tabs">
+      <button class="tab on" data-plat="android">أندرويد</button>
+      <button class="tab" data-plat="iphone">آيفون</button>
+      <button class="tab" data-plat="pc">كمبيوتر</button>
+    </div>
+    <ol class="ins-steps" id="ins-steps"></ol>
+    <button id="ins-btn" class="cta">ثبّت اللعبة الآن</button>
+    <div class="ins-note" id="ins-note"></div>
+  </div>
+</div>
+
+<!-- ══════════════════ rotate hint ══════════════════ -->
+<div id="rotate" class="hidden">
+  <div class="rot-ic">📱↻</div>
+  <div>اقلب الهاتف أفقيًا</div>
+</div>
+
+<!-- ══════════════════ title / character select ══════════════════ -->
+<div id="title" class="cover hidden">
+  <div class="cover-card wide">
+    <div class="title-ar big">مزرعة الهمسات</div>
+    <div class="title-sub">سبع سنين تبدأ من شبر تراب</div>
+    <div id="who">
+      <label class="fld">اسم الراعي<input id="pname" maxlength="14" placeholder="نور"></label>
+      <div class="genders" id="genders">
+        <button class="gnd on" data-g="boy"><span>👦</span>فتى</button>
+        <button class="gnd" data-g="girl"><span>👧</span>فتاة</button>
+      </div>
+    </div>
+    <button id="btn-new" class="cta">ابدأ الموسم الأول</button>
+    <button id="btn-continue" class="ghost hidden">أكمل الحقل المحفوظ</button>
+    <div class="foot-note">الغابة تسمع كل خطوة…</div>
+  </div>
+</div>
+
+<!-- ══════════════════ in-game UI ══════════════════ -->
+<div id="ui" class="hidden">
+
+  <!-- top stats -->
+  <div id="topbar">
+    <div class="chip gold-chip"><i>🪙</i><b id="v-gold">0</b></div>
+    <div class="chip energy-chip">
+      <i>⚡</i>
+      <span class="ebar"><b id="energy-fill"></b></span>
+      <span id="v-energy" class="num">20/20</span>
+      <span id="v-regen" class="sub"></span>
+    </div>
+    <div class="chip lvl-chip">
+      <i id="v-level">1</i>
+      <span class="xbar"><b id="xp-fill"></b></span>
+    </div>
+    <div class="chip day-chip">
+      <i id="v-weather">☀️</i>
+      <span><b id="v-day">1</b> <span id="v-time" class="sub">6:00 ص</span></span>
+    </div>
+  </div>
+
+  <!-- active quest -->
+  <div id="quest-chip">
+    <i>🜃</i>
+    <div><b id="qc-title">الفصل الأول</b><span id="qc-goal">…</span></div>
+  </div>
+
+  <!-- tools + seed -->
+  <div id="toolbelt"></div>
+  <div id="seedpick" class="hidden"></div>
+
+  <!-- camera controls -->
+  <div id="cam-btns">
+    <button data-cam="in">＋</button>
+    <button data-cam="out">－</button>
+    <button data-cam="home">⌂</button>
+  </div>
+
+  <!-- menu -->
+  <div id="menu-btns">
+    <button data-open="shop"><i>🛒</i><span>متجر</span></button>
+    <button data-open="bag"><i>🎒</i><span>حقيبتي</span></button>
+    <button data-open="quest"><i>📜</i><span>القصة</span></button>
+    <button data-open="farm"><i>🐄</i><span>حظيرة</span></button>
+    <button data-open="map"><i>🗺️</i><span>الخريطة</span></button>
+    <button data-open="settings"><i>⚙️</i><span>إعدادات</span></button>
+  </div>
+
+  <div id="hint" class="hidden"></div>
+  <div id="world-tip" class="hidden"></div>
+
+  <!-- big sheet (shop / bag / quest / farm / map / settings) -->
+  <div id="sheet" class="hidden">
+    <div class="sheet-box">
+      <header>
+        <div class="sheet-tabs" id="sheet-tabs"></div>
+        <button id="sheet-close" class="x-btn">✕</button>
+      </header>
+      <div id="sheet-body" class="sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- machine panel -->
+  <div id="machine" class="hidden">
+    <div class="mach-box">
+      <header>
+        <div><b id="mach-name">آلة</b><span id="mach-lvl" class="sub">مستوى ١</span></div>
+        <button id="mach-close" class="x-btn">✕</button>
+      </header>
+      <div id="mach-queue" class="mach-queue"></div>
+      <div id="mach-recipes" class="mach-recipes"></div>
+      <div class="mach-foot">
+        <button id="mach-up" class="cta sm">طوّر (−10% زمن، +1 خانة)</button>
+        <button id="mach-collect" class="cta sm">اجمع الجاهز</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- puzzle modal -->
+  <div id="puzzle" class="hidden"><div class="pz-box" id="pz-box"></div></div>
+
+  <!-- dialogue -->
+  <div id="dialogue" class="hidden">
+    <div class="dlg-box">
+      <div class="dlg-head"><span id="dlg-name"></span><span id="dlg-mood" class="sub"></span></div>
+      <div id="dlg-text"></div>
+      <div class="dlg-actions">
+        <div class="dlg-pager"><i id="dlg-i">1</i>/<i id="dlg-n">1</i></div>
+        <button id="dlg-next" class="cta sm">التالي ▸</button>
+        <button id="dlg-skip" class="ghost sm">تخطٍّ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- cinematic -->
+  <div id="cutscene" class="hidden">
+    <div class="cs-art" id="cs-art"></div>
+    <div class="cs-text" id="cs-text"></div>
+    <div class="cs-bar"><i id="cs-fill"></i></div>
+    <button id="cs-skip" class="ghost sm">تخطٍّ ▸▸</button>
+  </div>
+
+  <!-- ending -->
+  <div id="ending" class="hidden">
+    <div class="end-box"><h2 id="end-title"></h2><div id="end-lines"></div><button id="end-close" class="cta">أكمل الحقل</button></div>
+  </div>
+
+  <!-- offline summary -->
+  <div id="welcome" class="hidden">
+    <div class="end-box sm">
+      <h2>رجعت الغابة</h2>
+      <div id="wc-lines"></div>
+      <button id="wc-close" class="cta">ابدأ</button>
+    </div>
+  </div>
+
+  <div id="fx"></div>
+  <div id="toasts"></div>
+  <div id="popups"></div>
+  <div id="flash"></div>
+</div>
+
+<div id="err" class="hidden"></div>
+
+<script type="module" src="js/main.js"></script>
+<noscript>هذه اللعبة تحتاج JavaScript.</noscript>
+</body>
+</html>
