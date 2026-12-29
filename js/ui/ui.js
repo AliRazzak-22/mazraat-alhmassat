@@ -308,9 +308,15 @@ export function showPlotCard(pid) {
     tap(b, () => { SC.CAM.follow = false; SC.focusOn(geo.PLOTS[pid].x, geo.PLOTS[pid].z); closePop(); });
     foot.appendChild(b);
   } else if (info.gate) {
-    const b = el('button', 'btn lock', land.gateReason(info.gate));
-    tap(b, () => { sfx('error'); tip(land.gateReason(info.gate)); });
-    foot.appendChild(b);
+    if (info.gate.type === 'puzzle' && plotOwnedHere(info.gate.plot)) {
+      const b = el('button', 'btn', '❖ حلّ «' + esc(info.gate.name) + '»');
+      tap(b, () => { closePop(); showPuzzle(info.gate.id); });
+      foot.appendChild(b);
+    } else {
+      const b = el('button', 'btn lock', land.gateReason(info.gate));
+      tap(b, () => { sfx('error'); tip(land.gateReason(info.gate)); });
+      foot.appendChild(b);
+    }
   } else {
     const b = el('button', 'cta sm', 'افتحها 🪙 ' + nfmt(info.cost));
     tap(b, () => {

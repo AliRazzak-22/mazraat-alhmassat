@@ -391,7 +391,7 @@ export function setCloud(pid, on, opts = {}) {
   for (const gg of parts) gg.dispose();
   propsGroup.add(hint);
   const q = new THREE.Mesh(new THREE.RingGeometry(P.r * 0.8, P.r * 0.855, 34).rotateX(-Math.PI / 2),
-    new THREE.MeshBasicMaterial({ color: 0xb9a6ff, transparent: true, opacity: 0.34, depthWrite: false }));
+    new THREE.MeshBasicMaterial({ color: 0xb9a6ff, transparent: true, opacity: 0.26, depthWrite: false }));
   q.position.set(P.x, 0.06, P.z);
   propsGroup.add(q);
   clouds.set(pid, { mesh: cluster, hint, ring: q, dying: 0, t: Math.random() * 10, phase: opts.phase || 0 });
@@ -654,8 +654,8 @@ export function tick(dt, elapsed, S, cb) {
     c.t += dt;
     c.mesh.position.y += Math.sin(c.t * 0.8) * 0.004;
     c.mesh.rotation.y += dt * 0.06;
-    c.ring.material.opacity = 0.32 + Math.sin(c.t * 1.6) * 0.2;
     if (c.hint.material) c.hint.material.opacity = 0.5 + Math.sin(c.t * 1.1) * 0.05;
+    c.ring.material.opacity = 0.17 + Math.sin(c.t * 0.8 + c.phase) * 0.11;
   }
   // machines spin
   for (const [uid, m] of machineRefs) {
@@ -733,7 +733,7 @@ export function tick(dt, elapsed, S, cb) {
     c.mesh.rotation.y += dt * 0.9;
     c.mesh.traverse(o => { if (o.isMesh) { o.material.transparent = true; o.material.opacity = Math.max(0, 0.9 * (1 - k)); } });
     if (c.hint.material) c.hint.material.opacity = 0.5 * (1 - k);
-    c.ring.material.opacity = Math.max(0, 0.34 * (1 - k));
+    c.ring.material.opacity = Math.max(0, 0.26 * (1 - k));
     if (k >= 1) {
       propsGroup.remove(c.mesh, c.hint, c.ring);
       c.mesh.traverse(o => { if (o.isMesh && o.material && o.material.dispose) o.material.dispose(); });

@@ -245,6 +245,23 @@ function keyAt(t) {
   return { sun: _c3.setHex(0xffffff), sky: _sky.setHex(0x8fd0e8), fogc: _fog.setHex(0xcfe6ea), hi: 0.9, si: 1.6, night: 0 };
 }
 
+/* ── colour grade ───────────────────────────────────────────────
+   Two fixed layers above the canvas. Style writes are throttled to
+   ~10 Hz because the day cycle runs in minutes and every write
+   invalidates the compositor. */
+let gWarm = null, gCool = null, gAt = -1;
+function bump(t, c, w) { const d = Math.abs(t - c); return clamp(1 - Math.min(d, 1 - d) / w, 0, 1); }
+function grade(k, rain, tod, elapsed) {
+  if (gWarm === null) { gWarm = document.getElementById('g-warm'); gCool = document.getElementById('g-cool'); }
+  if (!gWarm || !gCool) return;
+  if (elapsed - gAt < 0.1) return;
+  gAt = elapsed;
+  const gold = Math.max(bump(tod, 0.09, 0.10), bump(tod, 0.77, 0.10));
+  const night = clamp(k.night, 0, 1);
+  gWarm.style.opacity = (gold * 0.9 * (1 - rain * 0.65)).toFixed(3);
+  gCool.style.opacity = (night * 0.86 + rain * 0.14).toFixed(3);
+}
+
 export function update(dt, elapsed) {
   CAM.view = damp(CAM.view, CAM.viewTarget, 9, dt);
   resize();
@@ -275,6 +292,7 @@ export function update(dt, elapsed) {
   state.night = k.night;
   state.sunColor.copy(k.sun);
   state.fog.copy(fogC);
+  grade(k, rain, state.tod, elapsed);
 
   if (skyMesh) {
     const u = skyMesh.material.uniforms;

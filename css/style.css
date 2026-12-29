@@ -131,6 +131,11 @@ h1,h2,h3,p{margin:0}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;z-index:0;background:#0a1410;}
 #vig{position:fixed;inset:0;z-index:1;pointer-events:none;background: radial-gradient(120% 96% at 50% 46%,rgba(0,0,0,0) 46%,rgba(4,10,8,.30) 78%,rgba(3,8,6,.62) 100%);mix-blend-mode:multiply;}
 #vig::after{content:"";position:absolute;inset:0;background:var(--grain-fine);opacity:.35;mix-blend-mode:overlay;}
+/* the toon ramp quantises light into flat bands, so dawn/dusk/night barely tint the
+   ground until a colour grade is laid over the canvas */
+#g-warm,#g-cool{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;will-change:opacity;transition:opacity .5s linear}
+#g-warm{mix-blend-mode:soft-light;background:radial-gradient(125% 105% at 74% 14%,rgba(255,206,126,.95),rgba(255,126,44,.62) 44%,rgba(96,40,16,.30) 100%)}
+#g-cool{mix-blend-mode:multiply;background:radial-gradient(115% 95% at 50% 44%,rgba(150,172,226,.55),rgba(46,64,132,.86) 62%,rgba(10,18,48,.97) 100%)}
 #ui{position:fixed;inset:0;z-index:5;pointer-events:none;font-size:15px;}
 #ui > *{pointer-events:none}
 #ui button,#ui .chip,#ui .toast,#ui .cfm,#ui .sheet-box,#ui .mach-box, #ui .pz-box,#ui .dlg-box,#ui .end-box,#ui .plot-card,#ui input,#ui select, #ui .map-plot,#ui .tool,#ui .seed,#ui .gnd{pointer-events:auto}
@@ -166,7 +171,7 @@ h1,h2,h3,p{margin:0}
 .cover-card{
   position:relative;
   width:min(560px,94vw);
-  max-height:calc(100dvh - var(--sat) - var(--sab) - 24px);
+  max-height:calc(100dvh - var(--sat) - var(--sab) - 40px);
   overflow:hidden auto;
   padding:24px 22px 22px;
   border-radius:var(--r-xl);
@@ -185,7 +190,7 @@ h1,h2,h3,p{margin:0}
 .title-ar.big{font-size:clamp(32px,9vw,58px);line-height:1.14;animation:breathe 7.5s ease-in-out infinite;}
 .title-en{font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:rgba(226,236,214,.62);direction:ltr;}
 .title-sub{font-size:14px;color:var(--parch-2);letter-spacing:.02em;margin-block:-4px 2px;text-shadow:0 1px 0 rgba(0,0,0,.55),0 -1px 0 rgba(255,255,255,.06);}
-.cover-card .title-sub{color:#7a6236;text-shadow:0 1px 0 rgba(255,255,255,.55);}
+.cover-card .title-sub{color:#6a5124;font-weight:600;text-shadow:0 1px 0 rgba(255,255,255,.55);}
 .foot-note{margin-block-start:12px;font-size:11.5px;letter-spacing:.06em;color:var(--txt-3);}
 .cover-card .foot-note{color:#7d6a49}
 .ins-mark{font-size:44px;line-height:1;margin-block-end:2px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.30));}
@@ -540,6 +545,10 @@ h1,h2,h3,p{margin:0}
 .tab.on{color:#2a1d08;background:linear-gradient(180deg,var(--gold-0),var(--gold-2));box-shadow:var(--hl-2),inset 0 0 0 1px rgba(255,244,214,.6),0 4px 12px rgba(0,0,0,.34);}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .tabs .tab{flex:1 1 90px}
+/* the install tabs sit on parchment, so the dark-panel colours are unreadable there */
+.cover-card .tab{color:#6d5734;background:rgba(120,92,52,.10);box-shadow:inset 0 0 0 1px rgba(120,92,52,.26)}
+.cover-card .tab:hover{color:#3a2b14;background:rgba(120,92,52,.17)}
+.cover-card .tab.on{color:#2a1d08;background:linear-gradient(180deg,var(--gold-0),var(--gold-2));box-shadow:var(--hl-2),inset 0 0 0 1px rgba(255,244,214,.6),0 4px 10px rgba(90,66,30,.34)}
 .badge{display:inline-flex;align-items:center;gap:3px;min-height:19px;padding:0 7px;border-radius:var(--r-pill);font-size:10px;font-weight:800;letter-spacing:.02em;color:var(--gold-0);background:rgba(233,187,92,.14);box-shadow:inset 0 0 0 1px rgba(233,187,92,.34);}
 .badge.new{color:#2a1d08;background:linear-gradient(180deg,var(--gold-0),var(--gold-2))}
 .badge.magic{color:var(--magic-0);background:rgba(108,184,232,.16);box-shadow:inset 0 0 0 1px rgba(169,220,255,.34)}
@@ -645,7 +654,11 @@ h1,h2,h3,p{margin:0}
 .price.no{color:var(--bad)}
 .rowline{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding:6px 10px;border-radius:12px;font-size:12.5px;background:rgba(244,236,220,.045);box-shadow:inset 0 0 0 1px rgba(244,236,220,.09);}
 .rowline + .rowline{margin-block-start:6px}
-.rowline > span:first-child{color:var(--txt-2)}
+.rowline > span:first-child{color:var(--txt-2);flex:0 0 auto}
+.rowline > .card-tag{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.rowline > .bar,.rowline > .xbar{flex:1 1 auto;min-width:34px}
+.badge,.card-tag,.price{white-space:nowrap}
+.note-line{margin:7px 3px 11px;font-size:11.5px;line-height:1.6;color:var(--txt-3)}
 .kv{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:4px 2px;font-size:12.5px;}
 .kv::before{content:"";order:1;flex:1 1 auto;align-self:flex-end;margin:0 6px 4px;border-block-end:1px dotted rgba(244,236,220,.20);}
 .kv > span:first-child{color:var(--txt-3);order:0}

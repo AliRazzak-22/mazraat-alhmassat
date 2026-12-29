@@ -183,11 +183,13 @@ const CAT_LABEL = {
 function shopHeader(body, extra) {
   const head = put(body, mk('div', 'rowline'));
   put(head, mk('span', 'price', '🪙 ' + digit(S.gold)));
-  put(head, mk('span', 'card-tag', esc(extra || 'أسعار اليوم تتغيّر كل 12 دقيقة')));
   const lvl = (S.player && S.player.level) || 1;
   put(head, mk('span', 'badge', 'مستوى ' + lvl));
   const pr = xpProgress();
   if (pr && pr.need) bar(head, pct(pr.cur, pr.need));
+  /* the flavour line gets its own row — squeezed into the flex it wrapped
+     "🪙 360" onto two lines and looked like a broken counter */
+  if (extra) put(body, mk('div', 'note-line', esc(extra)));
   return head;
 }
 
