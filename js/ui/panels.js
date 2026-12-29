@@ -259,8 +259,11 @@ function buySeed(crop, n) {
 function seedTeaser(crop) {
   if (!crop) return mk('div', 'empty');
   const card = mk('div', 'card off');
-  const nm = cardHead(card, esc(cropIcon(crop)), esc(crop.name || crop.id), '🔒 ' + esc(unlockText(crop.unlock)));
-  put(card, mk('div', 'card-desc', 'ريحة هالزرع ما وصلت لك لحد الآن.'));
+  cardHead(card, esc(cropIcon(crop)), esc(crop.name || crop.id), '🔒 ' + esc(unlockText(crop.unlock)));
+  /* كل البطاقات كانت تحمل السطر نفسه. جدول الأغراض فيه جملة لون لكل محصول،
+     فتنعرض هناك وتصير السلّة قابلة للقراءة بدل اثنتين وعشرين نسخة من سطر واحد. */
+  const rum = (C.ITEMS[crop.produceItem] || {}).desc;
+  put(card, mk('div', 'card-desc', esc(rum ? '«' + rum + '»' : 'ريحة هالزرع ما وصلت لك لحد الآن.')));
   const foot = put(card, mk('div', 'card-foot'));
   put(foot, mk('span', 'badge', 'تفتح بـ ' + esc(unlockText(crop.unlock))));
   button(foot, 'btn mini', '🗺️ وين الأرض؟', () => {
@@ -476,7 +479,10 @@ function shopBuild(body) {
       const info = plotInfo(pid);
       const card = mk('div', 'card off');
       const nm = cardHead(card, '🔒', esc(info.name), esc(info.tag) + ' · ' + esc(zoneOf(pid)));
-      put(card, mk('div', 'card-desc', esc(gateReason(info.gate))));
+      /* سبب القفل كان يحتل سطر الحكاية، فأثنتا عشرة قطعة صارت تقرأ السطر نفسه.
+         حكاية القطعة موجودة في PLOTS، والسبب ينزل سطر معلومة مثل بقية البطاقات. */
+      put(card, mk('div', 'card-desc', esc(info.blurb || 'قطعة تنتظر.')));
+      kv(card, 'يفتحها', esc(gateReason(info.gate)));
       const foot = put(card, mk('div', 'card-foot'));
       put(foot, mk('span', 'badge', esc(price(plotCost(pid)))));
       button(foot, 'btn mini', 'وريني المكان', () => { hook.focusPlot && hook.focusPlot(pid); say('open'); });
@@ -506,15 +512,17 @@ function machineCard(def) {
 }
 
 function machineEmoji(def) {
-  return { mill: '🌾', oven: '🔥', feeder: '🥣', press: '🧃', dryer: '☀️', field: '🌿', sawmill: '🪵', carpenter: '🔨', spindle: '🧵', loom: '🧶', sewing: '🪡', refinery: '⚗️', apiary: '🐝', kiln: '🧱', brewery: '🍺', still: '💧', pot: '🍲' }[(def && def.model) || ''] || '⚙️';
+  return { mill: '🌾', oven: '🔥', feeder: '🥣', press: '🧃', dryer: '☀️', field: '🌿', sawmill: '🪵', carpenter: '🔨', spindle: '🧵', loom: '🧶', sewing: '🪡', refinery: '⚗️', brewer: '⚗️', apiary: '🐝', kiln: '🧱', brewery: '🍺', still: '💧', pot: '🍲' }[(def && def.model) || ''] || '⚙️';
 }
 
 function bridgeCard(bid) {
   const info = bridgeInfo(bid);
   if (!info) return mk('div', 'empty', '');
   const card = mk('div', 'card' + (info.built ? ' off' : ''));
-  const nm = cardHead(card, info.built ? '🌉' : '🪵', esc(info.name), info.built ? 'قائم' : 'يعبر النهر');
-  put(card, mk('div', 'card-desc', info.built ? 'عبرت عليه الأيدي، والوحش صار قريب.' : 'بدونه القطع اللي ورا الماء بعيدة عن يدك.'));
+  const nm = cardHead(card, info.built ? '🌉' : '🪵', esc(info.name), info.built ? 'قائم' : esc(info.tag || 'يعبر الماء'));
+  /* الجسران مختلفان — قصب فوق النهر وحجر فوق وادٍ مغبّر. السطر الموحّد كان
+     يمحو الفرق، وحكاية القطعة في PLOTS موجودة أصلاً ومكتوبة لكل جسر. */
+  put(card, mk('div', 'card-desc', esc(info.blurb || (info.built ? 'عبرت عليه الأيدي، والوحش صار قريب.' : 'بدونه القطع اللي ورا الماء بعيدة عن يدك.'))));
   kv(card, 'الثمن', '<span class="price">' + esc(price(num(info.cost, 0))) + '</span>');
   const foot = put(card, mk('div', 'card-foot'));
   if (info.built) put(foot, mk('span', 'badge', '✔ مبني'));

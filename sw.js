@@ -1,5 +1,5 @@
 /* مزرعة الهمسات — service worker (offline first) */
-const VER = 'mh-v1.3.1';
+const VER = 'mh-v1.3.2';
 const CACHE = 'mh-' + VER;
 const ROOT = self.location.pathname.replace(/[^/]*$/, '');
 

@@ -51,7 +51,8 @@ export function bridgeInfo(id) {
   if (!b) return null;
   const cost = C.PLOT_COST[id] || 1200;
   const gate = plotUnlockGate(id);
-  return { id, built: bridgeBuilt(id), cost, afford: canAfford(cost), gate, name: (C.PLOTS[id] || {}).name || 'جسر' };
+  const P = C.PLOTS[id] || {};
+  return { id, built: bridgeBuilt(id), cost, afford: canAfford(cost), gate, name: P.name || 'جسر', tag: P.tag || 'الجسر', blurb: P.blurb || '' };
 }
 
 export function buildBridge(id) {
