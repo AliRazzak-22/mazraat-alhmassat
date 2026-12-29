@@ -89,8 +89,18 @@ function nearestWalkable(x, z, maxR = 5.5) {
   return null;
 }
 
+/** last owned tile along the line from the farmer to (x,z) — stops at the fence */
+function edgeToward(x, z) {
+  const dx = x - P.x, dz = z - P.z;
+  for (let t = 0.85; t > 0.05; t -= 0.1) {
+    const px = P.x + dx * t, pz = P.z + dz * t;
+    if (walkable(px, pz)) return { x: px, z: pz };
+  }
+  return null;
+}
+
 export function goTo(x, z, opts = {}) {
-  const w = nearestWalkable(x, z, opts.maxR || 6.5);
+  const w = nearestWalkable(x, z, opts.maxR || 6.5) || edgeToward(x, z);
   if (!w) return false;
   P.goal = { x: w.x, z: w.z, run: opts.run !== false, quiet: !!opts.quiet };
   P.act = opts.act || null;
@@ -106,7 +116,7 @@ export function approachAnd(x, z, act, opts = {}) {
   let tx = x - (dx / d) * Math.min(back, d * 0.8);
   let tz = z - (dz / d) * Math.min(back, d * 0.8);
   if (d < back * 0.8) { tx = x; tz = z; }
-  const stand = nearestWalkable(tx, tz, 4.5) || nearestWalkable(x, z, 6.5);
+  let stand = nearestWalkable(tx, tz, 4.5) || nearestWalkable(x, z, 6.5) || edgeToward(x, z);
   if (!stand) return false;
   P.goal = { x: stand.x, z: stand.z, run: true, to: { x, z } };
   P.act = act;
@@ -139,7 +149,7 @@ export function command(wx, wz) {
   const hit = W.pick(wx, wz);
   if (hit) {
     if (Math.hypot(hit.x - P.x, hit.z - P.z) > 3.2) { W.walkMarker(hit.x, hit.z); SC.CAM.follow = true; }
-    approachAnd(hit.x, hit.z, () => resolvePick(hit, wx, wz));
+    if (!approachAnd(hit.x, hit.z, () => resolvePick(hit, wx, wz))) fail('ما أوصل لهناك');
     return;
   }
   const key = farm.keyOf(wx, wz);
@@ -147,7 +157,7 @@ export function command(wx, wz) {
   const pid = plotOfPoint(wx, wz);
   if (pid && !plotOwned(pid)) { bus.emit('wantPlot', pid); return; }
   if (Math.hypot(wx - P.x, wz - P.z) > 3.0) W.walkMarker(wx, wz);
-  approachAnd(wx, wz, () => resolveCell(key, wx, wz));
+  if (!approachAnd(wx, wz, () => resolveCell(key, wx, wz))) fail('ما أوصل لهناك');
 }
 
 function plotOfPoint(x, z) {

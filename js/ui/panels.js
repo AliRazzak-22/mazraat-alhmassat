@@ -65,7 +65,7 @@ function cardHead(card, icon, name, tag, extra) {
   const o = extra || {};
   const head = put(card, mk('div', 'card-h'));
   put(head, mk('span', o.ics || 'card-ic', icon));
-  const nm = put(head, mk('div'));
+  const nm = put(head, mk('div', 'mid'));
   put(nm, mk('div', o.nmc || 'card-name', name));
   if (tag) put(nm, mk('div', o.tagCls || 'card-tag', tag));
   if (o.qty) put(head, mk('span', 'qty', o.qty));
@@ -80,7 +80,7 @@ function kv(body, label, value) {
   return put(body, mk('div', 'kv', '<span>' + esc(label) + '</span><span>' + value + '</span>'));
 }
 function rowline(body, html) { return put(body, mk('div', 'rowline', html)); }
-function gridOf(parent) { return put(parent || null, mk('div', 'grid')); }
+function gridOf(parent, cls) { return put(parent || null, mk('div', cls ? 'grid ' + cls : 'grid')); }
 
 /** شريط تقدّم: .bar > i[style.width] */
 function bar(parent, p, warn) {
@@ -621,7 +621,7 @@ function renderBag(body) {
   for (const cat of order) {
     const list = byCat[cat].sort((a, b) => marketPrice(b, 1) - marketPrice(a, 1));
     sec(body, CAT_LABEL[cat] || cat, list.length + ' نوع');
-    const wrap = put(body, mk('div', 'grid'));
+    const wrap = put(body, mk('div', 'grid wide'));
     for (const id of list) put(wrap, bagRow(id));
     if (cat !== 'seed' && cat !== 'feed' && cat !== 'relic') {
       const r = put(body, mk('div', 'rowline'));
@@ -667,7 +667,7 @@ function bagRow(id) {
   const unit = marketPrice(id, 1);
   const row = mk('div', 'bag-row');
   put(row, mk('span', 'bag-ic', esc(it.icon || '📦')));
-  const nm = put(row, mk('div'));
+  const nm = put(row, mk('div', 'mid'));
   put(nm, mk('span', 'bag-name', esc(it.name || id)));
   put(nm, mk('span', 'bag-n', ' ×' + digit(n)));
   const isSeed = catOf(id) === 'seed' || catOf(id) === 'feed';
@@ -720,7 +720,7 @@ function renderFarm(body) {
   const pen = put(body, mk('div', 'pen'));
   const head = put(pen, mk('div', 'card-h'));
   put(head, mk('span', 'card-ic', '🐄'));
-  const hn = put(head, mk('div'));
+  const hn = put(head, mk('div', 'mid'));
   put(hn, mk('div', 'card-name', 'حظيرة ' + esc((S.player && S.player.name) || 'الغابة')));
   put(hn, mk('div', 'card-tag', digit(list.length) + ' حيوان · جاهز ' + digit(list.filter(a => a.ready || num(a.produceAt, 1e18) <= t).length)));
   const counts = {};
@@ -767,14 +767,14 @@ function renderFarm(body) {
   });
   /* البطاقات */
   sec(body, 'الحيوانات', digit(list.length));
-  const g = gridOf(body);
+  const g = gridOf(body, 'wide');
   for (const a of list) put(g, animalPenCard(a, t));
   /* جاهز الآن */
   const ready = list.filter(a => a.ready || num(a.produceAt, 1e18) <= t);
   sec(body, 'جاهز الآن', digit(ready.length) + ' حيوان');
   if (!ready.length) put(body, mk('div', 'empty', 'ما شي ناضج — الحظيرة تشتغل تحت عينك.'));
   else {
-    const rg = gridOf(body);
+    const rg = gridOf(body, 'wide');
     for (const a of ready) put(rg, readyLine(a));
   }
   /* راحة الحيوانات */
@@ -818,7 +818,7 @@ function animalPenCard(a, t) {
   dot.style.background = ready ? '#7bd88f' : '#e0a03c';
   top.appendChild(dot);
   put(top, mk('span', 'an-ic', esc(animalEmoji(def))));
-  const nm = put(top, mk('div'));
+  const nm = put(top, mk('div', 'mid'));
   put(nm, mk('div', 'an-name', esc(def.name || a.id)));
   put(nm, mk('div', 'card-tag', ready ? 'جاهز 🧺' : 'بعد ' + esc(dur(left))));
   const barWrap = put(card, mk('div', 'slot-bar'));
@@ -956,7 +956,7 @@ function renderMap(body) {
     const card = mk('div', 'card');
     const head2 = put(card, mk('div', 'card-h'));
     put(head2, mk('span', 'card-ic', '🟩'));
-    const nm = put(head2, mk('div'));
+    const nm = put(head2, mk('div', 'mid'));
     put(nm, mk('div', 'card-name', esc(info.name)));
     put(nm, mk('div', 'card-tag', esc(info.tag) + ' · ' + esc(zoneOf(pid))));
     const cp = clamp(num(plotClearPct(pid), 1), 0, 1) * 100;
@@ -996,7 +996,7 @@ function renderSettings(body) {
   const pc = mk('div', 'card');
   const head = put(pc, mk('div', 'card-h'));
   put(head, mk('span', 'card-ic', pl.gender === 'girl' ? '👧' : '👦'));
-  const hn = put(head, mk('div'));
+  const hn = put(head, mk('div', 'mid'));
   put(hn, mk('div', 'card-name', esc(pl.name || 'راعي الغابة')));
   put(hn, mk('div', 'card-tag', 'مستوى ' + digit(pl.level || 1)));
   const xp = xpProgress();
@@ -1011,7 +1011,7 @@ function renderSettings(body) {
   const cc = mk('div', 'card');
   const chead = put(cc, mk('div', 'card-h'));
   put(chead, mk('span', 'card-ic', '📜'));
-  const cn = put(chead, mk('div'));
+  const cn = put(chead, mk('div', 'mid'));
   put(cn, mk('div', 'card-name', esc((ch && ch.title) || 'الفصل الحالي')));
   put(cn, mk('div', 'card-tag', esc((ch && ch.subtitle) || '')));
   put(cc, mk('div', 'card-desc', esc((ch && ch.goal) || 'الغابة ما كتبت لك هدف بعد.')));

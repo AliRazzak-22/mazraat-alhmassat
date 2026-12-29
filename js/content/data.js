@@ -197,7 +197,7 @@ export const ANIMALS = {
   cow: { id: 'cow', name: 'بقرة', cost: 2600, feedItem: 'feed_total', produceItem: 'milk', extraProduce: { item: 'manure', chance: 0.4 }, cycle: 240000, feedPerCycle: 1, xp: 5, unlock: { plots: 13, needs: ['feeder'] }, model: 'cow', size: 1.3, priceDecay: null, happy: { decor: 2 } },
   beehive: { id: 'beehive', name: 'خلية نحل', cost: 1500, feedItem: 'feed_bloom', produceItem: 'honey', extraProduce: { item: 'wax', chance: 0.35 }, cycle: 210000, feedPerCycle: 1, xp: 4, unlock: { plots: 9, needs: ['chamomile'] }, model: 'beehive', size: 0.5, priceDecay: null, happy: { decor: 1 } },
   silkworm: { id: 'silkworm', name: 'دودة حرير', cost: 2200, feedItem: 'feed_leaf', produceItem: 'silk', extraProduce: null, cycle: 260000, feedPerCycle: 1, xp: 6, unlock: { plots: 14, needs: ['mushroom'] }, model: 'silkworm', size: 0.4, priceDecay: null, happy: { decor: 2 } },
-  butterfly: { id: 'butterfly', name: 'مفرخة فراش', cost: 3200, feedItem: 'feed_bloom', produceItem: 'pollen', extraProduce: { item: 'wing_dust', chance: 0.12 }, cycle: 300000, feedPerCycle: 1, xp: 7, unlock: { plots: 17, needs: ['berry'] }, model: 'butterfly', size: 0.5, priceDecay: null, happy: { decor: 3 } },
+  butterfly: { id: 'butterfly', name: 'مفرخة فراش', cost: 3200, feedItem: 'feed_bloom', produceItem: 'pollen', extraProduce: { item: 'dust', chance: 0.16 }, cycle: 300000, feedPerCycle: 1, xp: 7, unlock: { plots: 17, needs: ['berry'] }, model: 'butterfly', size: 0.5, priceDecay: null, happy: { decor: 3 } },
 };
 
 export const MACHINES = {
@@ -242,7 +242,7 @@ export const MACHINES = {
     id: 'sawmill', name: 'منشرة', cost: 320, tier: 1, slots: 4, speedMult: 1, unlock: 'plot:p06', model: 'sawmill',
     recipes: [
       { in: { log: 2 }, out: { plank: 2 }, ms: 120000, xp: 3, needsPlayerLevel: 4 },
-      { in: { stump: 1, log: 1 }, out: { plank: 2 }, ms: 150000, xp: 3, needsPlayerLevel: 4 },
+      { in: { wood: 2, log: 1 }, out: { plank: 3 }, ms: 150000, xp: 3, needsPlayerLevel: 4 },
     ],
     upgradeCost: [280, 660, 1400], upgradeSlots: [1, 1, 1],
   },
@@ -251,7 +251,7 @@ export const MACHINES = {
     recipes: [
       { in: { plank: 3 }, out: { crate: 2 }, ms: 210000, xp: 5, needsPlayerLevel: 6 },
       { in: { plank: 4, straw: 2 }, out: { loom_frame: 1 }, ms: 420000, xp: 6, needsPlayerLevel: 8 },
-      { in: { plank: 2, rock: 3 }, out: { millstone: 1 }, ms: 480000, xp: 6, needsPlayerLevel: 8 },
+      { in: { plank: 2, stone: 3 }, out: { millstone: 1 }, ms: 480000, xp: 6, needsPlayerLevel: 8 },
     ],
     upgradeCost: [760, 1800, 3900], upgradeSlots: [1, 1, 1],
   },
@@ -403,6 +403,18 @@ export const MACHINES = {
       { in: { mushroom: 1, flax: 2 }, out: { feed_leaf: 4 }, ms: 150000, xp: 5, needsPlayerLevel: 14 },
     ],
     upgradeCost: [380, 900, 2000], upgradeSlots: [1, 1, 1],
+  },
+  /* القاطرة كانت ترث من base.js وصفاً وحيداً يطلب «potion_whisper» الذي لا
+     يُصنّع في هذا الجدول — أي آلة تُبنى ولا تعمل أبداً. أعيدت بوصفات تشتغل. */
+  still: {
+    id: 'still', name: 'قاطرة تقطير', cost: 3600, tier: 3, slots: 2, speedMult: 1, unlock: 'plot:p20', model: 'brewer',
+    recipes: [
+      { in: { mint: 5, chamomile: 3, honey: 1 }, out: { potion_calm: 3 }, ms: 360000, xp: 8, needsPlayerLevel: 13 },
+      { in: { cane: 4, peel: 2 }, out: { syrup: 4 }, ms: 420000, xp: 7, needsPlayerLevel: 15 },
+      { in: { saffron: 1, oil: 1, peel: 2 }, out: { attar: 2 }, ms: 900000, xp: 10, needsPlayerLevel: 19 },
+      { in: { dried_berry: 3, pollen: 3, attar: 1 }, out: { whisper: 1 }, ms: 1320000, xp: 13, needsPlayerLevel: 23 },
+    ],
+    upgradeCost: [3200, 7800, 17000], upgradeSlots: [1, 1, 1],
   },
 };
 

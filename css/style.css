@@ -612,6 +612,11 @@ h1,h2,h3,p{margin:0}
 /* card grid */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px;margin-block-end:14px;}
 .grid.tight{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+/* bag rows, animal cards and ready-lines carry a name column plus two or three
+   buttons; the 168px shop tile squeezed them into unreadable wraps. auto-fit (not
+   auto-fill) so a lone row stretches across the panel instead of hugging one edge */
+.grid.wide{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:8px}
+.mid{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
 .card{
   position:relative;
   display:flex;
@@ -671,7 +676,7 @@ h1,h2,h3,p{margin:0}
 .bag-ic{flex:0 0 auto;width:38px;height:38px;display:grid;place-items:center;font-size:21px;border-radius:12px;background:radial-gradient(circle at 34% 26%,rgba(255,246,222,.18),rgba(10,18,14,.45) 74%);box-shadow:inset 0 0 0 1px rgba(244,236,220,.12);}
 .bag-name{flex:1 1 auto;min-width:0;font-size:13.5px;font-weight:700;color:var(--cream);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .bag-name .sub{display:block;font-weight:600;white-space:normal}
-.bag-n{flex:0 0 auto;min-width:34px;text-align:center;font-size:13px;font-weight:800;color:var(--gold-0);}
+.bag-n{flex:0 0 auto;min-width:34px;text-align:start;font-size:13px;font-weight:800;color:var(--gold-0);}
 .bag-price{flex:0 0 auto;direction:ltr;unicode-bidi:isolate;font-size:12.5px;font-weight:800;color:var(--parch-2);}
 .bag-sum{
   position:sticky;
@@ -694,8 +699,8 @@ h1,h2,h3,p{margin:0}
 /* ═══════════════════════════ farm / animals ══════════════════ */
 .pen{
   position:relative;
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+  display:flex;
+  flex-direction:column;
   gap:9px;
   padding:11px;
   margin-block-end:14px;
