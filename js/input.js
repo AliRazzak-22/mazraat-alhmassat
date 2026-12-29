@@ -100,8 +100,8 @@ function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 const TOOL_KEYS = { '1': 'till', '2': 'water', '3': 'harvest', '4': 'weed', '5': 'axe', '6': 'plant' };
 function keydown(e) {
   if (!enabled) return;
-  const k = e.key.toLowerCase();
-  keys.add(k);
+  const k = String(e.key || '').toLowerCase();
+  if (k) keys.add(k);
   if (e.repeat) return;
   if (TOOL_KEYS[e.key]) { bus.emit('pickTool', TOOL_KEYS[e.key]); return; }
   if (k === 'escape') { bus.emit('uiEsc'); return; }
@@ -117,8 +117,19 @@ function keydown(e) {
   if (k === '-' || k === '_') SC.zoomBy(0.12);
   if (k === 'c') { SC.CAM.follow = true; SC.focusOn(player.P.x, player.P.z); }
 }
-function keyup(e) { keys.delete(e.key.toLowerCase()); }
+/* مفتاح يسقط releasesه يبقى مضغوطاً للأبد: الفلاح ينزلق وحده والنقر يتعطّل.
+   المتصفح يفقد رفع المفتاح عند تغيير التركيز أو مع بعض لوحات المفاتيح،
+   فنحرّر بالاسم وباسم الرمز معاً، ونفرغ الكل عند أدلّة على حدث ناقص. */
+const CODE_KEY = { KeyW: 'w', KeyA: 'a', KeyS: 's', KeyD: 'd', ArrowUp: 'arrowup', ArrowDown: 'arrowdown', ArrowLeft: 'arrowleft', ArrowRight: 'arrowright', ShiftLeft: 'shift', ShiftRight: 'shift' };
+function keyup(e) {
+  const k = String(e.key || '').toLowerCase();
+  if (k) keys.delete(k);
+  const alt = CODE_KEY[e.code];
+  if (alt) keys.delete(alt);
+  if (!k && !alt) keys.clear();
+}
 
+let gpBase = null;   // وضع المحاور لحظة رؤية المِدخل — السكون ليس رقماً صفرياً
 export function pollGamepad(dt) {
   if (!enabled) return;
   if (performance.now() - gpLast < 16) return;
@@ -126,11 +137,15 @@ export function pollGamepad(dt) {
   const pads = navigator.getGamepads ? navigator.getGamepads() : [];
   let pad = null;
   for (const p of pads) if (p && p.connected) { pad = p; break; }
-  if (!pad) return;
+  if (!pad) { gpBase = null; return; }
   const ax = pad.axes || [], bt = pad.buttons || [];
-  const dz = v => Math.abs(v) < 0.22 ? 0 : v;
-  let dx = dz(ax[0] || 0), dz2 = dz(ax[1] || 0);
-  if (!dx && !dz2 && ax.length > 2) { dx = dz(ax[2] || 0); dz2 = dz(ax[3] || 0); }
+  /* بعض المداخل (ومحاكاة المتصفح) تبلّغ محوراً ثابتاً على -1 وهو ساكن.
+     لو سمعنا الرقم الخام يمشي الفلاح بلا يد أحد، وكل نقرة تُلغى من
+     حركة وهمية. نقيس النزوح عن وضع السكون الذي وجده المِدخل بنفسه. */
+  if (!gpBase || gpBase.length !== ax.length) gpBase = ax.map(v => Number(v) || 0);
+  const rel = i => { const raw = Number(ax[i]) || 0; const off = raw - (gpBase[i] || 0); return Math.abs(off) < 0.22 ? 0 : off; };
+  let dx = rel(0), dz2 = rel(1);
+  if (!dx && !dz2 && ax.length > 2) { dx = rel(2); dz2 = rel(3); }
   const run = (bt[7] && bt[7].pressed) || (bt[0] && bt[0].pressed);
   if (dx || dz2) { player.moveVec(dx, dz2, run); SC.CAM.follow = true; }
   else if (keys.size === 0) player.moveVec(0, 0, false);
@@ -142,7 +157,7 @@ export function pollGamepad(dt) {
   if (!bt[1] || !bt[1].pressed) pollGamepad._b = 0;
   if (bt[3] && bt[3].pressed && !pollGamepad._y) { pollGamepad._y = 1; bus.emit('uiOpen', 'shop'); }
   if (!bt[3] || !bt[3].pressed) pollGamepad._y = 0;
-  if (ax.length > 5 && (ax[4] > 0.4 || ax[5] > 0.4)) SC.zoomBy((ax[4] > 0.4 ? 0.9 : -0.9) * dt);
+  if (ax.length > 5 && (rel(4) > 0.4 || rel(5) > 0.4)) SC.zoomBy((rel(4) > 0.4 ? 0.9 : -0.9) * dt);
 }
 
 /** keyboard movement is applied every frame by main */

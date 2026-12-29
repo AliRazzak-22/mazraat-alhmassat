@@ -334,6 +334,12 @@ export function waterAround() {
 /* ─────────────────────────── per-frame ────────────────────────── */
 export function update(dt) {
   if (!P.obj) return;
+  /* من يقف خارج أرضه لا يملك اتجاهاً مسموحاً واحدًا — كان يجمد بصمت.
+     ينسحب لأقرب البلاط المسموح بدل أن يبقى العالم يدور وهو واقف. */
+  if (!walkable(P.x, P.z)) {
+    const rescue = nearestWalkable(P.x, P.z, 9) || nearestWalkable(0, 2.6, 14) || null;
+    if (rescue) { P.x = rescue.x; P.z = rescue.z; P.goal = null; P.act = null; }
+  }
   let vx = 0, vz = 0;
   const speed = (P.manual.run ? P.runSpeed : P.speed);
 
@@ -364,9 +370,18 @@ export function update(dt) {
     const sp = (P.running ? P.runSpeed : P.speed) * (P.acting ? 0 : 1);
     let nx = P.x + vx * sp * dt, nz = P.z + vz * sp * dt;
     if (walkable(nx, nz)) { P.x = nx; P.z = nz; }
-    else if (walkable(nx, P.z)) { P.x = nx; P.z = damp(P.z, P.goal ? P.goal.z : P.z, 3, dt); }
-    else if (walkable(P.x, nz)) { P.z = nz; P.x = damp(P.x, P.goal ? P.goal.x : P.x, 3, dt); }
-    else if (P.goal) { P.goal = null; P.act = null; P.moving = false; }
+    else {
+      /* الانزلاق كان يفحص المحور المتحرّك وحده، ثم يقرّب المحور الآخر من
+         الهدف بلا فحص — فتلكّؤ خطوة عند السياج كان يزحزح الفلاح شويّة شويّة
+         خارج أرضه إلى أن يصير كل اتجاه ممنوعاً، فيقف في العراء للأبد بلا خطأ. */
+      const gz = damp(P.z, P.goal ? P.goal.z : P.z, 3, dt);
+      const gx = damp(P.x, P.goal ? P.goal.x : P.x, 3, dt);
+      if (walkable(nx, P.z) && walkable(nx, gz)) { P.x = nx; P.z = gz; }
+      else if (walkable(P.x, nz) && walkable(gx, nz)) { P.x = gx; P.z = nz; }
+      else if (walkable(nx, P.z)) { P.x = nx; }
+      else if (walkable(P.x, nz)) { P.z = nz; }
+      else if (P.goal) { P.goal = null; P.act = null; P.moving = false; }
+    }
     P.face = Math.atan2(vx, vz);
     S.stats.distance += sp * dt / CELL;
     P.footT += dt * (P.running ? 2.6 : 1.7);
