@@ -298,7 +298,7 @@ export function cropMesh(model, color, tall, stage) {
   const c = new THREE.Color(color);
   const stemM = mat(ripe ? 0x9fae54 : 0x5f9a45);
   const headM = mat(c.clone().offsetHSL(0, 0, ripe ? 0.04 : -0.12).getHex());
-  const s = [0.35, 0.55, 0.78, 1][Math.min(3, stage)] * tall;
+  const s = [0.52, 0.7, 0.86, 1][Math.min(3, stage)] * tall;
   if (model === 'tree') {
     add(g, 'cylT', mat(PAL.bark, { map: textures().bark }), [0, 0.5 * s, 0], [0.28 * s, 1.0 * s, 0.28 * s]);
     const n = ripe ? 4 : 3;

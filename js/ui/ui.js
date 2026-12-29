@@ -347,7 +347,7 @@ function zoneName(pid) {
 function grant(pid) {
   const g = land.grantPlotRewards(pid);
   W.rebuildTerrain(S.plots);
-  W.rebuildSoil(S.plots);
+  W.rebuildSoil(S.cells);
   farm.ensureDebris(pid);
   W.buildPlotProps(pid, S.plots[pid].debris || []);
   return g;

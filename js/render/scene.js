@@ -4,8 +4,8 @@ import { textures, mat } from './meshes.js';
 import { riverGeometry, getRiverCurves, WATER_Y } from './geo.js';
 
 export const CAM = {
-  tx: 0, tz: 0, view: 40, viewTarget: 40,
-  minView: 16, maxView: 82,
+  tx: 0, tz: 0, view: 32, viewTarget: 32,
+  minView: 15, maxView: 82,
   tilt: 0.95,
   shakeT: 0, shakeAmp: 0, offX: 0, offZ: 0
 };

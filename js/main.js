@@ -205,7 +205,7 @@ function start(fresh) {
 
 function buildWorldFromState() {
   W.rebuildTerrain(S.plots);
-  W.rebuildSoil(S.plots);
+  W.rebuildSoil(S.cells);
   W.addCottage(0, -1.6);
   for (const pid in geo.PLOTS) {
     if (pid === 'p00') { farm.ensureDebris('p00'); W.buildPlotProps('p00', S.plots.p00.debris || []); continue; }
@@ -358,11 +358,22 @@ function wireEvents() {
   });
   bus.on('plotBought', pid => {
     W.rebuildTerrain(S.plots);
-    W.rebuildSoil(S.plots);
+    W.rebuildSoil(S.cells);
     ui.showPlotCard(pid);
   });
   bus.on('bridgeBuilt', id => { W.markBridgeBuilt(id); W.rebuildBridge(id); changed(); });
-  bus.on('machineBuilt', () => { W.rebuildSoil(S.plots); changed(); });
+  bus.on('machineBuilt', () => { W.rebuildSoil(S.cells); changed(); });
+  /* the soil sheet is one merged mesh, so a till or a watering can redraws it all —
+     coalesced to one rebuild per beat instead of one per click */
+  let soilQueued = 0;
+  const queueSoil = () => {
+    if (soilQueued) return;
+    soilQueued = setTimeout(() => { soilQueued = 0; W.rebuildSoil(S.cells); }, 120);
+  };
+  bus.on('soil', queueSoil);
+  bus.on('water', queueSoil);
+  bus.on('waterAll', queueSoil);
+  bus.on('harvest', queueSoil);
   bus.on('levelup', lv => {
     const lines = { 3: 'الغابة تحسب عليك السنين، لا الدلاء.', 5: '+1 سقف طاقة. التراب صار أخف بيدك.', 8: 'الأشجار تناديك بالاسم الآن.', 12: 'عمّ سرجون بدأ يجاوبك قبل تسأل.' };
     if (lines[lv]) ui.showDialog([{ who: 'عمّ سرجون', mood: 'eerie', text: lines[lv] }]);

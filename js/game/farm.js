@@ -46,7 +46,13 @@ export function generateDebris(pid) {
   const out = [];
   let uid = 1;
   const near = (x, z, r) => out.some(d => Math.hypot(d.x - x, d.z - z) < r);
-  const kinds = n === 23 ? [['rock', 2]] : [
+  const kinds = n === 23 ? [['rock', 2]] : n === 0 ? [
+    ['weed', 4 + Math.floor(rng() * 3)],
+    ['rock', 1 + Math.floor(rng() * 2)],
+    ['tree', 1 + Math.floor(rng() * 2)],
+    ['stump', 1],
+    ['log', 1]
+  ] : [
     ['weed', 6 + Math.floor(rng() * 6)],
     ['rock', 2 + Math.floor(rng() * 4)],
     ['tree', (deep ? 4 : 2) + Math.floor(rng() * 3)],

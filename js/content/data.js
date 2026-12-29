@@ -483,7 +483,9 @@ export const TOOLS = {
   axe: { id: 'axe', name: 'فأس قطع', cost: 60, unlock: 'plot:p01', action: 'axe', energy: 3, desc: 'يزيل الكعيب ويجلب الجذوع.' },
 };
 
-export const CLEAR_COST = { weed: 6, stump: 26, rock: 24, log: 14 };
+/* تكلفة التصفية بالطاقة. السقف الأول 20، فأي صنف يكلف أكثر منها لا يمكن
+   إزالته إطلاقًا قبل المستوى العشرين — حجر بـ 24 كان جدارًا صامتًا. */
+export const CLEAR_COST = { weed: 1, rock: 3, stump: 4, log: 3, tree: 4, mush: 1, flower: 1 };
 
 export const START = {
   gold: 300, ownedPlots: ['p00'], items: { wheat_seed: 10, bread: 2, compost: 2 }, crops: ['wheat'],

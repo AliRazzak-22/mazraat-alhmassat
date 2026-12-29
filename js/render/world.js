@@ -210,15 +210,21 @@ export function rebuildTerrain(plotStates) {
   terrainMesh.position.y = geo.SOIL_TOP;
   terrainMesh.receiveShadow = true;
   scene.add(terrainMesh);
-  rebuildSoil(plotStates);
+  rebuildSoil(soilCells);
   rebuildPaths(plotStates);
 }
 
 let soilGeoCache = null;
-export function rebuildSoil(plotStates) {
+let soilCells = null;
+/* src is the cells map ({"cx,cz": {s,wet}}) or anything carrying .cells.
+   Callers used to hand us S.plots, whose keys are plot ids, so the loop
+   matched nothing and tilled ground never appeared on screen. */
+export function rebuildSoil(src) {
+  soilCells = (src && src.cells) ? src.cells : (src || null);
   const list = [];
-  for (const key in plotStates.cells) {
-    const c = plotStates.cells[key];
+  if (soilCells) for (const key in soilCells) {
+    if (key.indexOf(',') < 0) continue;
+    const c = soilCells[key];
     if (!c.s) continue;
     const [cx, cz] = key.split(',').map(Number);
     const x = cx * CELL, z = cz * CELL;
